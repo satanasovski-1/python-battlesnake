@@ -66,9 +66,24 @@ function move(gameState) {
     isMoveSafe.up = false;
   }
 
-  // TODO: Step 1 - Prevent your Battlesnake from moving out of bounds
-  // boardWidth = gameState.board.width;
-  // boardHeight = gameState.board.height;
+// Where the head would be after each move
+const nextPositions = {
+  up:    { x: myHead.x,     y: myHead.y + 1 },
+  down:  { x: myHead.x,     y: myHead.y - 1 },
+  left:  { x: myHead.x - 1, y: myHead.y },
+  right: { x: myHead.x + 1, y: myHead.y }
+};
+
+// TODO 1 - Prevent the snake from moving out of bounds
+const boardWidth = gameState.board.width;
+const boardHeight = gameState.board.height;
+
+for (const direction in nextPositions) {
+  const pos = nextPositions[direction];
+  if (pos.x < 0 || pos.x >= boardWidth || pos.y < 0 || pos.y >= boardHeight) {
+    isMoveSafe[direction] = false;
+  }
+}
 
   // TODO: Step 2 - Prevent your Battlesnake from colliding with itself
   // myBody = gameState.you.body;
