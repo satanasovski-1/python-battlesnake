@@ -21,7 +21,7 @@ function info() {
 
   return {
     apiversion: "1",
-    author: "YOUR-USERNAME", // your Battlesnake username
+    author: "Best-battlesnake", // Battlesnake username
     color: "#7B3F61",        // snake colour
     head: "smile",           // snake head
     tail: "curled",          // snake tail
