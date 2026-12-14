@@ -11,6 +11,7 @@
 // For more info see docs.battlesnake.com
 
 import runServer from './server.js';
+import chalk from 'chalk';
 
 // info is called when you create your Battlesnake on play.battlesnake.com
 // and controls your Battlesnake's appearance
@@ -36,11 +37,58 @@ function start(gameState) {
 function end(gameState) {
   console.log("GAME OVER\n");
 }
+// Prints the board in the console
+//  .  = empty cell
+//  F  = food
+//  H  = snake head
+//  o  = snake body
+function printBoard(board) {
+  // Map from "x,y" to what should be printed in that cell
+  const cells = new Map();
+
+  // Mark the food
+  for (const food of board.food) {
+    cells.set(`${food.x},${food.y}`, chalk.bgRed.white(' F '));
+  }
+
+  // Mark the snakes, each snake gets its own colour
+  const snakeColours = [chalk.bgGreen, chalk.bgBlue, chalk.bgYellow, chalk.bgMagenta];
+
+  for (let i = 0; i < board.snakes.length; i++) {
+    const snake = board.snakes[i];
+    const colour = snakeColours[i % snakeColours.length];
+
+    // From tail to head, so the head is written last
+    for (let j = snake.body.length - 1; j >= 0; j--) {
+      const part = snake.body[j];
+      const symbol = (j === 0) ? ' H ' : ' o ';
+      cells.set(`${part.x},${part.y}`, colour.black(symbol));
+    }
+  }
+
+  // Print top row first (y = 0 is the bottom row in Battlesnake)
+  for (let y = board.height - 1; y >= 0; y--) {
+    for (let x = 0; x < board.width; x++) {
+      const key = `${x},${y}`;
+      if (cells.has(key)) {
+        process.stdout.write(cells.get(key));
+      } else {
+        process.stdout.write(chalk.gray(' . '));
+      }
+    }
+    console.log(); // new line at the end of each row
+  }
+  console.log();
+}
+
 
 // move is called on every turn and returns your next move
 // Valid moves are "up", "down", "left", or "right"
 // See https://docs.battlesnake.com/api/example-move for available data
 function move(gameState) {
+
+  // console.log(gameState);
+  printBoard(gameState.board);
 
   let isMoveSafe = {
     up: true,
