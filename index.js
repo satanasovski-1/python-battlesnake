@@ -85,8 +85,17 @@ for (const direction in nextPositions) {
   }
 }
 
-  // TODO: Step 2 - Prevent your Battlesnake from colliding with itself
-  // myBody = gameState.you.body;
+// TODO 2 - Prevent the snake from colliding with itself
+const myBody = gameState.you.body;
+
+for (const direction in nextPositions) {
+  const pos = nextPositions[direction];
+  for (const part of myBody) {
+    if (part.x === pos.x && part.y === pos.y) {
+      isMoveSafe[direction] = false;
+    }
+  }
+}
 
   // TODO: Step 3 - Prevent your Battlesnake from colliding with other Battlesnakes
   // opponents = gameState.board.snakes;
