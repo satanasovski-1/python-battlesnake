@@ -97,8 +97,22 @@ for (const direction in nextPositions) {
   }
 }
 
-  // TODO: Step 3 - Prevent your Battlesnake from colliding with other Battlesnakes
-  // opponents = gameState.board.snakes;
+// TODO 3 - Prevent the snake from colliding with other snakes
+const opponents = gameState.board.snakes;
+
+for (const direction in nextPositions) {
+  const pos = nextPositions[direction];
+  for (const snake of opponents) {
+    if (snake.id === gameState.you.id) {
+      continue; // skip our own snake, already checked above
+    }
+    for (const part of snake.body) {
+      if (part.x === pos.x && part.y === pos.y) {
+        isMoveSafe[direction] = false;
+      }
+    }
+  }
+}
 
   // Are there any safe moves left?
   const safeMoves = Object.keys(isMoveSafe).filter(key => isMoveSafe[key]);
