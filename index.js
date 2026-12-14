@@ -20,10 +20,10 @@ function info() {
 
   return {
     apiversion: "1",
-    author: "",       // TODO: Your Battlesnake Username
-    color: "#888888", // TODO: Choose color
-    head: "default",  // TODO: Choose head
-    tail: "default",  // TODO: Choose tail
+    author: "YOUR-USERNAME", // your Battlesnake username
+    color: "#7B3F61",        // snake colour
+    head: "smile",           // snake head
+    tail: "curled",          // snake tail
   };
 }
 
